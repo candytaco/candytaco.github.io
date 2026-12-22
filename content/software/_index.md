@@ -8,7 +8,8 @@ sections:
   - block: collection
     content:
       title: Software
-      text: ""
+      text: |-
+        Open-source tools I have built, mostly to build infrastructure for naturalistic neuroimaging experiments: infrastructure for running interactive experiments, and methods for analyzing the data they produce.
       filters:
         folders:
           - software

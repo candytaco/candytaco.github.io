@@ -10,21 +10,23 @@ sections:
     content:
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: me
-      text: |-		
-        I use dynamic neuroimaging experiments and use advanced computational methods to understand the cognitive and neural basis of complex, naturalistic human behavior. 
+      text: |-
+        I study the cognitive processes and brain systems that produce naturalistic human behavior.
+        My research program combines virtual reality fMRI experiments built in modern game engines with end-to-end computational models of brain activity.
 
 
-        My research focuses on spatial navigation, collaborative problem solving, and dynamic multiagent interactions.
+        Real-world experience emerges from a continuous loop of perception, cognition, and action that static experimental paradigms cannot engage.
+        I built a naturalistic neuroimaging platform that immerses participants in dynamic virtual worlds that respond to their actions, records all participant behavior and world events, and reconstructs them offline to extract tens of thousands of features for modeling.
 
 
-        Real-world experiences emerge out of a continuous perception-cognition-action loop that cannot be captured by classical experimental paradigms.
-        To enable ecologically valid experiments, I built a naturalistic neuroimaging paradigm that immerse participants in dynamic virtual worlds, and utilitizes the capabilities of modern game engines to extract features for analysis.
+        With this platform I have produced the first quantitative map of the cortical network that mediates active navigation.
+        Current work extends it to multiagent spatial interactions with AI agents, collaborative problem solving through grounded conversation, navigation in novel and changing environments, and individual differences in the human brain's navigation system.
       # Show a call-to-action button under your biography? (optional)
       # button:
       #   text: Download CV
       #   url: uploads/resume.pdf
       headings:
-        about: ''
+        about: 'Human brain substrates of the perception-cognition-action loop'
         education: ''
         interests: ''
     design:
@@ -69,13 +71,18 @@ sections:
       show_read_time: false
       show_read_more: false
   - block: collection
+    id: software
     content:
-      title: Recent Publications
-      text: ''
+      title: Featured Software
       filters:
         folders:
-          - publications
-        exclude_featured: false
+          - software
+        featured_only: true
     design:
-      view: citation
+      view: article-grid
+      fill_image: false
+      columns: 3
+      show_date: false
+      show_read_time: false
+      show_read_more: false
 ---

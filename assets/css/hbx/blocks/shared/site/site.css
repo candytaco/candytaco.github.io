@@ -9,6 +9,13 @@
    "blox-_" on this Hugo/theme combination) and hook the theme's own inner classes or
    the design.css_class values set in the content front matter (e.g. cv-block). */
 
+/* ---- Page scrolling ---------------------------------------------------------------- */
+
+/* Anchor links to on-page sections, such as the nav's Publications entry. */
+html {
+	scroll-behavior: smooth;
+}
+
 /* ---- Corners ---------------------------------------------------------------------- */
 
 /* Covers Tailwind rounded-* utilities, the theme's unlayered class rules (which outrank a universal

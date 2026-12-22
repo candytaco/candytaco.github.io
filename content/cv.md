@@ -26,9 +26,9 @@ sections:
     content:
       title: Publications
       text: |-
+        - **Zhang T**, Meschke EX, & Gallant JL (2026). *A cortical functional network mediating naturalistic navigation in humans.* Nature Neuroscience. [doi:10.1038/s41593-026-02528-1](https://doi.org/10.1038/s41593-026-02528-1)
         - **Zhang T**, Cho CJ, & Gallant JL (2026). *Reconstructing dynamic preferred visual experiences during naturalistic navigation.* bioRxiv. [doi:10.64898/2026.09.02.749001](https://doi.org/10.64898/2026.09.02.749001)
         - **Zhang T** & Gallant JL (2026). *Visual-semantic tuning across the cortex shifts between tasks.* eNeuro, 13(9), ENEURO.0183-26.2026. [doi:10.1523/ENEURO.0183-26.2026](https://doi.org/10.1523/ENEURO.0183-26.2026)
-        - **Zhang T**, Meschke EX, & Gallant JL (2025). *A map of the cortical functional network mediating naturalistic navigation.* bioRxiv. [doi:10.64898/2025.12.16.694742](https://doi.org/10.64898/2025.12.16.694742)
         - Tomlin N, Zhou N, Fleisig E, Chen L, Wright T, Vinh L, Ma LX, Eisape S, French E, Du T, **Zhang T**, Koller A, & Suhr A (2025). *Characterizing Language Use in a Collaborative Situated Game.* arXiv:2512.03381. [doi:10.48550/arXiv.2512.03381](https://doi.org/10.48550/arXiv.2512.03381)
         - Strong C, Stocking K, Li J, **Zhang T**, Gallant J, & Tomlin C (2024). *A framework for evaluating human driver models using neuroimaging.* 6th Annual Learning for Dynamics & Control Conference, PMLR 242, pp. 1565-1578. [PDF](https://proceedings.mlr.press/v242/strong24b/strong24b.pdf)
         - **Zhang T**, Gao JS, Çukur T, & Gallant JL (2021). *Voxel-based state space modeling recovers task-related cognitive states in naturalistic fMRI experiments.* Frontiers in Neuroscience, 14, 565976. [doi:10.3389/fnins.2020.565976](https://doi.org/10.3389/fnins.2020.565976)
@@ -104,6 +104,7 @@ sections:
     content:
       title: 'Open Data'
       text: |-
+        - Zhang T & Gallant JL (2026). *Naturalistic navigation fMRI data.* G-Node. [doi:10.12751/g-node.t12nqr](https://doi.org/10.12751/g-node.t12nqr)
         - Zhang T, Gao JS, Cukur T, & Gallant JL (2020). *Whole-brain BOLD activity recorded by fMRI during a visual attention task and a video game task.* CRCNS.org. [doi:10.6080/K0668BDF](https://doi.org/10.6080/K0668BDF)
     design:
       css_class: cv-block

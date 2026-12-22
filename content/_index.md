@@ -11,16 +11,16 @@ sections:
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: me
       text: |-
-        I study the cognitive and neural basis of complex, naturalistic human behavior.
-        My research program combines interactive neuroimaging experiments built in modern game engines with high-dimensional computational models of brain activity.
+        I study the cognitive processes and brain systems that produce naturalistic human behavior.
+        My research program combines virtual reality fMRI experiments built in modern game engines with end-to-end computational models of brain activity.
 
 
         Real-world experience emerges from a continuous loop of perception, cognition, and action that static experimental paradigms cannot engage.
-        I built a naturalistic neuroimaging platform that immerses participants in dynamic virtual worlds that respond to their actions, and uses the game engine itself to extract tens of thousands of features for modeling.
+        I built a naturalistic neuroimaging platform that immerses participants in dynamic virtual worlds that respond to their actions, records all participant behavior and world events, and reconstructs them offline to extract tens of thousands of features for modeling.
 
 
         With this platform I have produced the first quantitative map of the cortical network that mediates active navigation.
-        Current work extends it to collaborative problem solving, interactions between humans and embodied AI agents, and the dynamics of brain activity that produce continuous behavior.
+        Current work extends it to multiagent spatial interactions with AI agents, collaborative problem solving through grounded conversation, navigation in novel and changing environments, and individual differences in the human brain's navigation system.
       # Show a call-to-action button under your biography? (optional)
       # button:
       #   text: Download CV
@@ -71,13 +71,18 @@ sections:
       show_read_time: false
       show_read_more: false
   - block: collection
+    id: software
     content:
-      title: Recent Publications
-      text: ''
+      title: Featured Software
       filters:
         folders:
-          - publications
-        exclude_featured: false
+          - software
+        featured_only: true
     design:
-      view: citation
+      view: article-grid
+      fill_image: false
+      columns: 3
+      show_date: false
+      show_read_time: false
+      show_read_more: false
 ---

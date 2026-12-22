@@ -5,16 +5,36 @@ summary: "Building the experimental platform and modeling tools for closed-loop 
 weight: 2
 ---
 
-Real-world experience emerges from a continuous perception-cognition-action loop. The brain is a nonlinear system, and the activity that implements this loop cannot be fully engaged by classical neuroimaging paradigms in which participants passively view static, controlled stimuli. I have shown this directly. Visual-semantic tuning across the cortex differs substantially between an active navigation task and passive movie watching, with tuning shifting toward task-relevant categories such as vehicles and traffic signs during navigation ([Zhang & Gallant, 2026](/publications/visual-semantic-tuning-shifts-between-tasks/)). Object representations measured during closed-loop behavior are not the same as those measured in static experiments. Studying any behavior that engages the full loop therefore requires tasks that resemble the situations in which the behavior actually occurs.
+In the real world, we simultaneously perceive the environment, make decisions based on these perceptual inputs, and act upon these decisions.
+These actions then change our perceptual inputs and require new decisions and actions, creating a continuous perception-cognition-action loop.
+The brain is a nonlinear system that behaves differently under constrained laboratory conditions than it does in the real world, so classical experimental paradigms that tightly control the stimulus and task are unlikely to provide a full description of how the brain operates in the real world.
+Indeed, even in passive perceptual tasks, attention causes visual semantic tuning to shift towards the attentional target across the cortex ([Çukur et al., 2013](https://www.nature.com/articles/nn.3381)), and I have shown that visual semantic tuning shifts substantially between active navigation and passive movie watching, and that these shifts differ across functional networks ([Zhang & Gallant, 2026](/publications/visual-semantic-tuning-shifts-between-tasks/)).
+The brain reconfigures its functional networks to match task demands, and studying the full perception-cognition-action loop therefore requires tasks that resemble real-world situations.
+
+Naturalistic neuroimaging experiments face a two-fold challenge.
+First, most experimental software packages are poorly suited to implementing complex experiments.
+Second, data from naturalistic tasks are heavily correlated across many cognitive domains and are difficult to analyze with traditional fMRI analysis methods.
+To tackle the first problem, I build experiment infrastructure from the ground up to support more complex experiments.
+To tackle the second problem, I develop new methods for analyzing and interpreting high-dimensional models.
 
 ## An interactive experimental platform
 
-To make such experiments possible, I built a naturalistic neuroimaging platform around modern game engines. Rather than presenting predetermined stimuli, the platform immerses participants in dynamic virtual worlds that respond to their actions. The game engine that renders the world also records it, so the platform simultaneously captures tens of thousands of covariates spanning perception, cognition, and action. I built every component: the experimental paradigm, custom MRI-compatible peripherals, the virtual-world software, and the analysis pipeline. The same platform has since been ported to new games and new questions, from hierarchical planning in a sheepherding task to collaborative problem solving in Portal 2.
+To enable complex tasks in dynamic environments, I built a naturalistic neuroimaging platform around modern game engines.
+Rather than presenting stimuli whose features and conditions are predetermined, the platform immerses participants in virtual worlds that respond to their actions.
+I also build custom MRI peripherals that offer participants many more degrees of freedom for action than standard MRI peripherals such as button boxes and joysticks.
+The software leverages the replication system in game engines to capture all experiment events and the state of the _entire_ world as it evolves, integrates with eyetracking and behavioral recording, and reconstructs the experiment offline in high fidelity to extract tens of thousands of features across multiple cognitive domains for analysis.
+This paradigm forms the basis of my navigation experiments, and can be applied to many other games and game engines.
 
-The core infrastructure is released as [It's Complicated](/software/its-complicated/), a library and guide for architecting interactive fMRI experiments in Unreal Engine. [SharpEyes](/software/sharpeyes/) provides the companion eyetracking tools needed to build gaze-centered features from stimulus video.
+The core infrastructure is released as [It's Complicated](/software/its-complicated/), a library and guide for architecting interactive fMRI experiments in Unreal Engine.
+[SharpEyes](/software/sharpeyes/) provides the companion eyetracking tools needed to build gaze-centered features from stimulus video.
+
+The platform has also formed the basis of collaborations beyond my own experiments.
+I worked with Won Mok Shim's group at Sungkyunkwan University to implement experiments based in Minecraft that probe planning and plan execution, foraging, and social interactions.
+With Alane Suhr's group in Electrical Engineering and Computer Sciences at UC Berkeley, we used the recording infrastructure to link spoken dialog to player actions and world events, producing a corpus of collaborative dialog grounded in actions ([Tomlin et al., 2025](https://doi.org/10.48550/arXiv.2512.03381)).
 
 ## High-dimensional modeling and interpretation
 
-Interactive experiments produce data that classical analyses were not designed for: thousands of continuously varying, correlated features and no repeated trials. My approach is to fit high-dimensional voxelwise encoding models that jointly account for many feature spaces, and then to develop methods that make the fitted models interpretable. I have demonstrated that such models are tractable at the scale of tens of thousands of features, and I have introduced methods for characterizing what a region encodes, including generative reconstructions of a region's preferred visual experience. Current work develops encoding-model-based high-throughput hypothesis testing, which uses a single rich dataset to evaluate many hypotheses about cortical function without collecting new data for each one.
-
-This platform is the backbone of my research program. It is designed to be general, and the tools are public so that others can bring naturalistic interactivity into their own scanners.
+Interactive experiments produce data that classical analyses were not designed for: thousands of continuously varying, correlated features and no repeated trials.
+I fit high-dimensional voxelwise encoding models to these data, but the dimensionality of these models makes them difficult to interpret intuitively.
+As part of my navigation experiment, I demonstrated the first use of banded ridge regression with large numbers of feature spaces that encompass tens of thousands of features, and developed methods for interpreting the resulting models, such as tuning bias profiles and a bootstrapped clustering method based on model connectivity that identifies functional regions ([Zhang, Meschke & Gallant, 2026](/publications/cortical-network-naturalistic-navigation/)).
+Current work is bridging these encoding model results in naturalistic data with classical hypothesis-testing results from controlled experiments to further improve interpretability.
